@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body>
+    <div class="w-full h-screen bg-zinc-900 p-20 text-white ">
+
+        <h3 class="text-3xl mb-10">Create Account</h3>
+        <form action="/register" method="post">
+
+            <input class="border-zinc-800  border-2 bg-transparent outline-none rounded-md px-3 py-2 mr-5 " type="text"
+            name="username"
+             placeholder="username">
+
+            <input class="border-zinc-800  border-2 bg-transparent outline-none rounded-md px-3 py-2 mr-5 " type="text"
+             name="name" 
+             placeholder="name">
+
+
+            <input class="border-zinc-800  border-2 bg-transparent outline-none rounded-md px-3 py-2 mr-5 " type="email"
+            name="email"
+            placeholder="email">
+
+            <input class="border-zinc-800 border-2 bg-transparent outline-none rounded-md px-3 py-2 mr-5 " type="number"
+            name="age"
+             placeholder="age">
+
+            <input class="border-zinc-800 border-2 bg-transparent outline-none rounded-md px-3 py-2 mr-5 "
+            type="password"
+            name="password"
+            placeholder="password">
+
+            <input class="bg-blue-800  px-5 py-2 rounded-md" type="submit" value="Create Account">
+        </form>
+    </div>
+</body>
+
+</html>
