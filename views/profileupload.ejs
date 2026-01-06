@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body>
+    <div class="w-full h-screen bg-zinc-900 p-20 text-white ">
+
+        <h3 class="text-3xl mb-10">Upload profile picture</h3>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+
+            <input class="border-zinc-800  border-2 bg-transparent outline-none rounded-md px-3 py-2 mr-5 " type="file"
+            name="file"
+             placeholder="Choose File">
+
+           
+
+            <input class="bg-blue-800  px-5 py-2 rounded-md" type="submit" value="Upload file ">
+        </form>
+    </div>
+</body>
+
+</html>

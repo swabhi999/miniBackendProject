@@ -9,6 +9,7 @@ const bcrypt = require("bcrypt"); //hashing
 const userModel = require("./models/userModel");
 const postModel = require("./models/post");
 const { set } = require("mongoose");
+const { log } = require("console");
 
 app.set("view engine", "ejs");
 
@@ -16,6 +17,11 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
+
+const multiConfig = require("./utils/multerConfig");
+
+
+
 
 app.get("/", (req, res) => {
   res.render("index");
@@ -25,6 +31,31 @@ app.get("/login", (req, res) => {
   res.render("loginPage");
 });
 
+app.get('/profile/upload',(req,res)=>{
+  
+  res.render('profileupload')
+})
+app.get('/test',async (req,res)=>{
+
+  res.render('test')
+})
+app.post('/upload', isloggedIn, multiConfig.single('file'), async (req, res) => {
+  try {
+    console.log(req.file);
+    
+    let user = await userModel.findOneAndUpdate(
+      
+      {email: req.user.email}, // find wiht email
+      {profilePic: req.file.filename}, // update profilePic field
+      {new: true}
+    );
+    
+    res.redirect("/profile");
+  } catch(err) {
+    console.log(err);
+    res.status(500).send("Error updating profile picture");
+  }
+})
 
 //likes route
 
@@ -167,7 +198,7 @@ app.post("/login", async (req, res) => {
   bcrypt.compare(password, user.password, (err, result) => {
 
     if (result) {
-      let token = jwt.sign({ email: email, userid: user._id }, "secretKey");
+      let token = jwt.sign({ email: user.email, userid: user._id }, "secretKey");
       res.cookie("token", token);
       res.status(200).redirect("/profile");
     } else {
