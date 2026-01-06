@@ -12,12 +12,12 @@ let userSchema = mongoose.Schema({
     password:String,
     posts:[
         {
-            type: mongoose.Schema.Types.ObjectId,
+            type: mongoose.Schema.Types.ObjectId,  // data association -> one to many relationship
             ref:'post'
         }
     ]
 })
 
-let user = mongoose.model('user',userSchema)
+let user = mongoose.model('user',userSchema)  // user -> users
 
 module.exports = user

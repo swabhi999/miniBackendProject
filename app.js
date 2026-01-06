@@ -9,6 +9,7 @@ const bcrypt = require("bcrypt"); //hashing
 const userModel = require("./models/userModel");
 const postModel = require("./models/post");
 const { set } = require("mongoose");
+
 app.set("view engine", "ejs");
 
 app.use(cookieParser());
@@ -19,6 +20,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.get("/", (req, res) => {
   res.render("index");
 });
+
 app.get("/login", (req, res) => {
   res.render("loginPage");
 });
@@ -75,14 +77,14 @@ app.get("/profile", isloggedIn, async (req, res) => {
   res.render("profile", { user });
 });
 
-app.post("/post", isloggedIn, async (req, res) => {
+app.post("/post", isloggedIn, async (req, res) => { 
 
   let user = await userModel.findOne({ email: req.user.email });
 
   const { content } = req.body;
 
   let userPost = await postModel.create({
-    user: user._id,
+    user: user._id, 
     content: content,
   });
 
@@ -94,14 +96,18 @@ app.post("/post", isloggedIn, async (req, res) => {
 
 //   console.log(user);
 });
+
 app.post("/register", async (req, res) => {
+
   const { username, name, email, age, password } = req.body;
 
   if (!username || !name || !email || !age || !password) {
+
     return res.status(400).send("All fields are required!");
   }
 
   console.log("Checking email:", email);
+
   let user = await userModel.findOne({ email });
 
   console.log("User found:", user);
@@ -113,6 +119,7 @@ app.post("/register", async (req, res) => {
   bcrypt.genSalt(10, (err, salt) => {
     if (err) {
       console.log("Salt error:", err);
+
       return res.status(500).send("Error generating salt: " + err.message);
     }
     console.log("Salt:", salt);
@@ -134,6 +141,7 @@ app.post("/register", async (req, res) => {
       });
 
       console.log("User created:", userData);
+
       let token = jwt.sign({ email: email, userid: userData._id }, "secretKey");
       res.cookie("token", token);
       res.send("Registration successful! You can now login.");
@@ -142,6 +150,7 @@ app.post("/register", async (req, res) => {
 });
 
 app.post("/login", async (req, res) => {
+
   const { email, password } = req.body;
 
   if (!email || !password) {
@@ -149,12 +158,14 @@ app.post("/login", async (req, res) => {
   }
 
   console.log("Checking email:", email);
+
   // find the user which has the old data
   let user = await userModel.findOne({ email });
 
   if (!user) return res.status(500).send("User not found!");
 
   bcrypt.compare(password, user.password, (err, result) => {
+
     if (result) {
       let token = jwt.sign({ email: email, userid: user._id }, "secretKey");
       res.cookie("token", token);
@@ -166,6 +177,7 @@ app.post("/login", async (req, res) => {
 });
 
 app.get("/logout", (req, res) => {
+
   res.cookie("token", "");
   res.redirect("/");
 });
@@ -173,13 +185,17 @@ app.get("/logout", (req, res) => {
 // setting up the protected route
 
 function isloggedIn(req, res, next) {
+
   let token = req.cookies.token;
 
   if (!token) {
+
     return res.status(401).send(" you must me logged in");
   }
+
   try {
     // varify token
+
     let data = jwt.verify(token, "secretKey");
 
     // attach user to data
@@ -188,6 +204,7 @@ function isloggedIn(req, res, next) {
     // allow acces
     next();
   } catch (err) {
+
     res.status(403).send("invalid or expired token !");
   }
 }
